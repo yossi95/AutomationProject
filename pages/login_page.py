@@ -8,7 +8,8 @@ class LoginPage(BasePage):
     EMAIL_INPUT = (By.CSS_SELECTOR, "input[name='email']")
     COOKIS_BTN = (By.XPATH, "//*[@id='cookies_accept']/div")
     CONTINUE_BTN=(By.CSS_SELECTOR, "button[data-test='MagicLogin-Continue']")
-    ERROR_MSG_EMAIL=(By.XPATH, "//p[contains(text(), 'Please use this format: your@email.com')]")
+    ERROR_MSG_EMAIL=(By.XPATH, "//p[text()='Please use this format: your@email.com']")
+    MISSING_EMAIL=(By.XPATH, "//p[text()='Required field']")
 
     def open_login_popup(self,email):
 
@@ -25,6 +26,10 @@ class LoginPage(BasePage):
     def getErrorMsgEmail(self):
             time.sleep(5)
             return self.driver.find_element(*self.ERROR_MSG_EMAIL).text
+
+    def get_error_missing_email(self):
+            time.sleep(5)
+            return self.driver.find_element(*self.MISSING_EMAIL).text
 
 
     def sign_in(self):

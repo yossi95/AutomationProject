@@ -27,9 +27,9 @@ class TestLogin(BaseTest):
     def test_login_via_facebook_account(self):
      self.login_page.coockies_reject()
      self.login_page.sign_in()
-     self.driver.find_element(By.XPATH, *Locators.CONTINUE_WITH_FACEBOOK).click()
+     self.driver.find_element(*Locators.CONTINUE_WITH_FACEBOOK).click()
      time.sleep(3)
-     msg=self.driver.find_element(By.XPATH, *Locators.FACEBOOK_TEXT).text
+     msg=self.driver.find_element(*Locators.FACEBOOK_TEXT).text
      assert msg=="התחבר/י לפייסבוק"
 
     @allure.title("בדיקת שדה אימייל ריק")
@@ -38,10 +38,10 @@ class TestLogin(BaseTest):
     def test_insert_email(self):
      self.login_page.coockies_reject()
      self.login_page.sign_in()
-     contin_btn = self.driver.find_element(By.CSS_SELECTOR, *Locators.CONTINUE_BTN)
+     contin_btn = self.driver.find_element(*Locators.CONTINUE_BTN)
      contin_btn.click()
      time.sleep(6)
-     error_msg=self.login_page.getErrorMsgEmail()
+     error_msg=self.login_page.get_error_missing_email()
      assert error_msg=="Required field"
 
     @allure.title("בדיקת התחברות עם חשבון גוגל")
@@ -50,14 +50,14 @@ class TestLogin(BaseTest):
     def test_login_via_gmail_account(self):
      self.login_page.coockies_reject()
      time.sleep(3)
-     self.driver.find_element(By.CSS_SELECTOR,*Locators.SIGN_IN_BTN).click()
+     self.driver.find_element(*Locators.SIGN_IN_BTN).click()
      time.sleep(3)
-     self.driver.find_element(By.XPATH, *Locators.CONTINUE_WITH_GOOGLE).click()
+     self.driver.find_element(*Locators.CONTINUE_WITH_GOOGLE).click()
      time.sleep(3)
-     self.driver.find_element(By.CSS_SELECTOR, Locators.GOOGLE_EMAIL_FIELD).click()
-     self.driver.find_element(By.CSS_SELECTOR, Locators.GOOGLE_EMAIL_FIELD).send_keys("yossipalsar@gmail.com")
+     self.driver.find_element(*Locators.GOOGLE_EMAIL_FIELD).click()
+     self.driver.find_element(*Locators.GOOGLE_EMAIL_FIELD).send_keys("yossipalsar@gmail.com")
      time.sleep(3)
-     self.driver.find_element(By.XPATH, Locators.GOOGLE_NEXT_BTN).click()
+     self.driver.find_element(*Locators.GOOGLE_NEXT_BTN).click()
      time.sleep(3)
      assert "accounts.google.com" in self.driver.current_url
 
@@ -66,18 +66,18 @@ class TestLogin(BaseTest):
     @allure.severity(allure.severity_level.CRITICAL)
     def test_login_incorrect_email_pass_via_apple_account(self):
          self.login_page.coockies_reject()
-         self.driver.find_element(By.CSS_SELECTOR, *Locators.SIGN_IN_BTN).click()
-         self.driver.find_element(By.CSS_SELECTOR, *Locators.CONTINUE_WITH_APPLE).click()
+         self.driver.find_element(*Locators.SIGN_IN_BTN).click()
+         self.driver.find_element(*Locators.CONTINUE_WITH_APPLE).click()
          time.sleep(3)
-         self.driver.find_element(By.CSS_SELECTOR, Locators.APPLE_EMAIL_FIELD).send_keys("tybvcbc@gmail.com")
+         self.driver.find_element(*Locators.APPLE_EMAIL_FIELD).send_keys("454534")
          time.sleep(3)
-         self.driver.find_element(By.CSS_SELECTOR, *Locators.APPLE_SIGN_IN_BTN).click()
+         self.driver.find_element(*Locators.APPLE_SIGN_IN_BTN).click()
          time.sleep(3)
-         self.driver.find_element(By.CSS_SELECTOR, *Locators.APPLE_PASSWORD_FIELD).send_keys("23243432")
-         self.driver.find_element(By.CSS_SELECTOR, *Locators.APPLE_SIGN_IN_BTN).click()
+         self.driver.find_element(*Locators.APPLE_PASSWORD_FIELD).send_keys("וטארקראיע")
+         self.driver.find_element(*Locators.APPLE_SIGN_IN_BTN).click()
          time.sleep(3)
-         error_msg=self.driver.find_element(By.CSS_SELECTOR, *Locators.APPLE_ERROR_MSG).text
-         assert error_msg=="יש לבדוק את פרטי החשבון שהזנת ולנסות שוב."
+         error_msg=self.driver.find_element(*Locators.APPLE_ERROR_MSG).text
+         assert error_msg=='יש לבדוק את פרטי החשבון שהזנת ולנסות שוב. שכחת את הסיסמה?\nנפתח בחלון חדש.'
 
 
 
